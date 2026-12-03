@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a14">
+<title>VYRO — Create. Watch. Earn.</title>
+<style>
+:root{--bg:#0b100d;--panel:#151e18;--line:#2c3b30;--green:#b7ee62;--muted:#aab6ac;--gold:#e5c66c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7f4;font:16px system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101a14f5;border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:950;font-size:25px;letter-spacing:2px;color:var(--green)}.tag{font-size:11px;color:var(--muted)}
+main{max-width:760px;margin:auto;padding:16px}.hero{padding:25px 18px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(140deg,#1b2b20,#111813 65%);margin-bottom:16px}
+h1{font-size:34px;line-height:1.05;margin:8px 0;color:var(--green)}h2{font-size:19px;margin:0 0 12px}
+p{line-height:1.5}.muted{color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:14px 0}
+input,textarea{width:100%;background:#0b120d;color:white;border:1px solid #3a4c3e;border-radius:10px;padding:12px;margin:6px 0 12px;font:inherit}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:#14200f;font-weight:800;font:inherit;cursor:pointer}
+button.alt{background:#29392d;color:#f1f5ef}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+nav{display:flex;gap:8px;margin:14px 0}nav button{flex:1}
+.video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#050806}
+.post{margin-top:12px}.posttitle{font-weight:750}.pill{font-size:11px;color:var(--gold);border:1px solid #64562b;border-radius:30px;padding:4px 8px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+</style></head>
+<body>
+<header><div><div class="logo">VYRO</div><div class="tag">CREATE • WATCH • EARN</div></div><span class="pill">BETA DEMO</span></header>
+<main>
+<section class="hero"><div class="pill">YOUR WORLD. YOUR VIDEOS.</div><h1>Create.<br>Watch. Earn.</h1><p>अपनी वीडियो दुनिया बनाओ। वीडियो साझा करो, नए क्रिएटर्स खोजो और अपनी ऑडियंस बढ़ाओ।</p><div class="muted">VYRO — एक स्वतंत्र Creator Community का शुरुआती वेब डेमो।</div></section>
+<nav><button onclick="document.getElementById('share').scrollIntoView({behavior:'smooth'})">＋ वीडियो साझा करें</button><button class="alt" onclick="document.getElementById('feed').scrollIntoView({behavior:'smooth'})">वीडियो देखें</button></nav>
+<section class="card" id="share"><h2>अपना वीडियो जोड़ें</h2><label class="muted">Creator नाम</label><input id="creator" maxlength="40" placeholder="जैसे: Atif Creator"><label class="muted">वीडियो का शीर्षक / विवरण</label><textarea id="caption" rows="2" maxlength="240" placeholder="आपकी वीडियो किस बारे में है?"></textarea><label class="muted">YouTube वीडियो लिंक</label><input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..."><button id="add">डेमो फ़ीड में जोड़ें</button><p class="muted">यह शुरुआती डेमो है: पोस्ट केवल इसी ब्राउज़र में सेव होती हैं। सार्वजनिक अपलोड, लॉगिन और सभी यूज़र्स की साझा फ़ीड के लिए अगला चरण डेटाबेस और सुरक्षित वीडियो होस्टिंग जोड़ना है।</p></section>
+<section id="feed"><h2>VYRO वीडियो फ़ीड</h2><div id="posts" class="muted">अभी कोई वीडियो नहीं। पहला वीडियो साझा करें!</div></section>
+</main><footer>© VYRO • Create. Watch. Earn.<br>कमाई और रिवॉर्ड सुविधाएँ अभी सक्रिय नहीं हैं।</footer>
+<script>
+const KEY='vyro_demo_posts_v1';let posts=[];try{posts=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+function embed(u){try{let x=new URL(u),id='';if(x.hostname.includes('youtu.be'))id=x.pathname.slice(1);else if(x.hostname.includes('youtube.com'))id=x.searchParams.get('v')||x.pathname.split('/').pop();return /^[\w-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:null}catch(e){return null}}
+function render(){let root=document.getElementById('posts');root.innerHTML='';if(!posts.length){root.textContent='अभी कोई वीडियो नहीं। पहला वीडियो साझा करें!';return}
+posts.slice().reverse().forEach(p=>{let c=document.createElement('article');c.className='card post';let top=document.createElement('div');top.className='row';let who=document.createElement('b');who.textContent=p.name||'VYRO Creator';let pill=document.createElement('span');pill.className='pill';pill.textContent='CREATOR';top.append(who,pill);c.append(top);let title=document.createElement('p');title.className='posttitle';title.textContent=p.caption||'Untitled video';c.append(title);let frame=document.createElement('iframe');frame.className='video';frame.src=p.embed;frame.title='VYRO video';frame.loading='lazy';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;c.append(frame);root.append(c)})}
+document.getElementById('add').onclick=()=>{let e=embed(document.getElementById('url').value.trim());if(!e){alert('कृपया सही YouTube वीडियो लिंक डालें।');return}posts.push({name:document.getElementById('creator').value.trim(),caption:document.getElementById('caption').value.trim(),embed:e});try{localStorage.setItem(KEY,JSON.stringify(posts))}catch(err){alert('इस ब्राउज़र में सेव नहीं हो पाया।')}document.getElementById('url').value='';document.getElementById('caption').value='';render();document.getElementById('feed').scrollIntoView({behavior:'smooth'})};render();
+</script></body></html>
